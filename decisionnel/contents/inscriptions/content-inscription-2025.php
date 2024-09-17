@@ -98,8 +98,9 @@
                                                                             <div class="form-group">
                                                                                 <label class="form-label" style="color:blue; font-size:14px; font-weight:bold">Localité (Adresse a jour)<span class="text-red">*</span></label>
                                                                                 <select style="background-color:#FFFFFF; color:black; font-size:14px; font-weight:bold" name="localite" id="" class="form-control" v-model="newInscription.localite" required>
-                                                                                    <!-- <option >Selectionner la nouvelle classe</option> -->
-                                                                                    <option v-for="localite in localites" :value="localite.code_localite">{{localite.nom_localite}}</option>
+                                                                                    <option v-for="localite in localites" :value="localite.code_localite">
+                                                                                        {{localite.nom_localite}}
+                                                                                    </option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
@@ -187,7 +188,7 @@
                                                                     <div class="form-group">
                                                                         <label class="form-label" style="text-align:center">Classe</label>
                                                                         <select style="background-color:#FDFAF6" name="codeClasse" id="" class="form-control" v-model="newInscription.code_classe" required>
-                                                                            <!-- <option >Selectionner la nouvelle classe</option> -->
+<!--                                                                             <option >Selectionner la nouvelle classe</option>-->
                                                                             <option v-for="ref_classe in selectedNewClasse" :value="ref_classe.code_classe">{{ref_classe.classe}}</option>
                                                                         </select>
                                                                     </div>
@@ -197,7 +198,7 @@
                                                                     <div class="form-group">
                                                                         <label class="form-label" style="text-align:center">Preciser la classe</label>
                                                                         <select style="background-color:#FDFAF6" name="idNouvelleClasse" id="" class="form-control" v-model="newInscription.id_nouvelle_classe" required>
-                                                                            <!-- <option >Selectionner la nouvelle classe</option> -->
+<!--                                                                             <option >Selectionner la nouvelle classe</option>-->
                                                                             <option v-for="classe in selectedClasseByRef" :value="classe.idClasse">{{classe.nom_classe}}</option>
                                                                         </select>
                                                                     </div>
@@ -326,7 +327,7 @@
 
                                                                 <div class="row">
 
-                                                                    <div class="row" v-if="newReinscription.id_nouvelle_classe">
+                                                                    <div class="row" v-if="newInscription.id_nouvelle_classe">
 
 
                                                                         <div class="row">
@@ -345,20 +346,20 @@
                                                                         <div class="col-xl-12">
                                                                             <div class="form-group">
                                                                                 <label class="form-label" style="color:blue; font-size:14px; font-weight:bold;text-align:center">Reduction</label>
-                                                                                <select style="background-color:#FFFFFF; color:black; font-size:14px; font-weight:bold; text-align:center" name="reduction" class="form-control" v-model="newReinscription.reduction" required>
+                                                                                <select style="background-color:#FFFFFF; color:black; font-size:14px; font-weight:bold; text-align:center" name="reduction" class="form-control" v-model="newInscription.reduction" required>
                                                                                     <option value="0">NON</option>
                                                                                     <option value="1">OUI</option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-xl-12" v-if="newReinscription.reduction==1">
+                                                                        <div class="col-xl-12" v-if="newInscription.reduction==1">
                                                                             <div class="form-group">
                                                                                 <label class="form-label" style="color:blue; font-size:14px; font-weight:bold;text-align:center">Montant de la reduction</label>
-                                                                                <input type="text" class="form-control" style="color:black; font-size:14px; font-weight:bold; text-align:center" name="telephone" v-model="newReinscription.montant_reduction" required>
+                                                                                <input type="text" class="form-control" style="color:black; font-size:14px; font-weight:bold; text-align:center" name="telephone" v-model="newInscription.montant_reduction" required>
                                                                             </div>
                                                                         </div>
 
-                                                                        <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 text-center" v-if="newReinscription.reduction==0 || newReinscription.reduction==1 && newReinscription.montant_reduction">
+                                                                        <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 text-center" v-if="newInscription.reduction==0 || newInscription.reduction==1 && newInscription.montant_reduction">
                                                                             <div class="card" style="background-color: #F1F6F9">
                                                                                 <div class="card-header">
                                                                                     <div class="card-title">Recapitulatif des frais </div>
@@ -433,8 +434,8 @@
                                                                                             <div class="card-header" style="background-color:#FFFFFF; width:100%">
                                                                                                 <h3 class="card-title">Frais de scolarite Octobre</h3>
                                                                                                 <div class="card-options">
-                                                                                                    <h3 class="card-title" style="color:black" v-if="newReinscription.reduction==0">{{fraisScolariteTarifNormal}} F</h3>
-                                                                                                    <h3 class="card-title" style="color:black" v-if="newReinscription.reduction==1">{{fraisScolariteTarifReduit}} F</h3>
+                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==0">{{fraisScolariteTarifNormal}} F</h3>
+                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==1">{{fraisScolariteTarifReduit}} F</h3>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
@@ -442,12 +443,12 @@
                                                                                             <div class="card-header" style="background-color:#FFFFFF; width:100%">
                                                                                                 <h3 class="card-title">Frais de scolarite Juillet</h3>
                                                                                                 <div class="card-options">
-                                                                                                    <h3 class="card-title" style="color:black" v-if="newReinscription.reduction==0">{{fraisScolariteTarifNormal}} F</h3>
-                                                                                                    <h3 class="card-title" style="color:black" v-if="newReinscription.reduction==1">{{fraisScolariteTarifReduit}} F</h3>
+                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==0">{{fraisScolariteTarifNormal}} F</h3>
+                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==1">{{fraisScolariteTarifReduit}} F</h3>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
-                                                                                        <div class="card card-collapsed" v-if="newReinscription.id_nouvelle_classe == 12 || newReinscription.id_nouvelle_classe ==13 || newReinscription.id_nouvelle_classe == 14">
+                                                                                        <div class="card card-collapsed" v-if="newInscription.id_nouvelle_classe == 12 || newInscription.id_nouvelle_classe ==13 || newInscription.id_nouvelle_classe == 14">
                                                                                             <div class="card-header" style="background-color:#FFFFFF; width:100%">
                                                                                                 <h3 class="card-title">Reprographie</h3>
                                                                                                 <div class="card-options">
