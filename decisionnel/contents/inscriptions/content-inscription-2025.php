@@ -346,16 +346,17 @@
                                                                         <div class="col-xl-12">
                                                                             <div class="form-group">
                                                                                 <label class="form-label" style="color:blue; font-size:14px; font-weight:bold;text-align:center">Reduction</label>
-                                                                                <select style="background-color:#FFFFFF; color:black; font-size:14px; font-weight:bold; text-align:center" name="reduction" class="form-control" v-model="newInscription.reduction" required>
+                                                                                <select style="background-color:#FFFFFF; color:black; font-size:14px; font-weight:bold; text-align:center" name="reduction"
+                                                                                        class="form-control" v-model="newInscription.reduction" required>
                                                                                     <option value="0">NON</option>
                                                                                     <option value="1">OUI</option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col-xl-12" v-if="newInscription.reduction==1">
+                                                                        <div class="col-xl-12" v-if="newInscription.reduction == 1">
                                                                             <div class="form-group">
                                                                                 <label class="form-label" style="color:blue; font-size:14px; font-weight:bold;text-align:center">Montant de la reduction</label>
-                                                                                <input type="text" class="form-control" style="color:black; font-size:14px; font-weight:bold; text-align:center" name="telephone" v-model="newInscription.montant_reduction" required>
+                                                                                <input type="text" class="form-control" style="color:black; font-size:14px; font-weight:bold; text-align:center" name="montant_reduction" v-model="newInscription.montant_reduction" required>
                                                                             </div>
                                                                         </div>
 
