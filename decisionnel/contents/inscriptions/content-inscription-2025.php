@@ -360,7 +360,8 @@
                                                                             </div>
                                                                         </div>
 
-                                                                        <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 text-center" v-if="newInscription.reduction==0 || newInscription.reduction==1 && newInscription.montant_reduction">
+                                                                        <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 text-center"
+                                                                             v-if="newInscription.reduction == 0 || newInscription.reduction == 1 && newInscription.montant_reduction">
                                                                             <div class="card" style="background-color: #F1F6F9">
                                                                                 <div class="card-header">
                                                                                     <div class="card-title">Recapitulatif des frais </div>
@@ -390,9 +391,9 @@
                                                                                                                 <div class="col">Total</div>
                                                                                                             </div>
                                                                                                             <div class="row">
-                                                                                                                <div class="col">{{fraisIncription.droit_inscription}} F</div>
-                                                                                                                <div class="col">{{fraisIncription.pharmacie}} F</div>
-                                                                                                                <div class="col">{{fraisIncription.total}} F</div>
+                                                                                                                <div class="col">{{ fraisIncription.droit_inscription ? fraisIncription.droit_inscription + ' F' : 'N/A' }}</div>
+                                                                                                                <div class="col">{{ fraisIncription.pharmacie ? fraisIncription.pharmacie + ' F' : 'N/A' }}</div>
+                                                                                                                <div class="col">{{ fraisIncription.total ? fraisIncription.total + ' F' : 'N/A' }}</div>
                                                                                                             </div>
 
                                                                                                         </div>                                                                                                                    <!-- details -->
@@ -435,8 +436,8 @@
                                                                                             <div class="card-header" style="background-color:#FFFFFF; width:100%">
                                                                                                 <h3 class="card-title">Frais de scolarite Octobre</h3>
                                                                                                 <div class="card-options">
-                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==0">{{fraisScolariteTarifNormal}} F</h3>
-                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==1">{{fraisScolariteTarifReduit}} F</h3>
+                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==0">{{fraisScolariteTarifNormal ? fraisScolariteTarifNormal : 'N/A'}} F</h3>
+                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==1">{{fraisScolariteTarifReduit ? fraisScolariteTarifReduit : 'N/A'}} F</h3>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
@@ -444,8 +445,8 @@
                                                                                             <div class="card-header" style="background-color:#FFFFFF; width:100%">
                                                                                                 <h3 class="card-title">Frais de scolarite Juillet</h3>
                                                                                                 <div class="card-options">
-                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==0">{{fraisScolariteTarifNormal}} F</h3>
-                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==1">{{fraisScolariteTarifReduit}} F</h3>
+                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==0">{{fraisScolariteTarifNormal ? fraisScolariteTarifNormal : 'N/A'}} F</h3>
+                                                                                                    <h3 class="card-title" style="color:black" v-if="newInscription.reduction==1">{{fraisScolariteTarifReduit ? fraisScolariteTarifReduit : 'N/A'}} F</h3>
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
