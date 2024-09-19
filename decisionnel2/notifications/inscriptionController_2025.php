@@ -285,30 +285,30 @@ if (isset($_POST['validerInscription'])) {
         // echo 'Done pour integrale !!!';
 
 
-        include('generer_documents_inscription_2024.php');
+        //include('generer_documents_inscription_2024.php');
 
-            // Generer les documents
-            if ($frequencePaiements == 1 || $frequencePaiements == 1 )
-            {
-                include('generer_documents_inscription.php');
-            }
-            if ($frequencePaiements == 3 )
-            {
-                include('generer_documents_inscription_p_a.php');
-            }
+        //    // Generer les documents
+        //    if ($frequencePaiements == 1 || $frequencePaiements == 1 )
+        //    {
+        //        include('generer_documents_inscription.php');
+        //    }
+        //    if ($frequencePaiements == 3 )
+        //    {
+        //        include('generer_documents_inscription_p_a.php');
+        //    }
 
         // Envoyer le mail
 
-    if (!empty($email))
-    {
-        include ('mail_confirmation_inscription.php');
-
-        include('sms_confirmation_inscription.php');
-    }
-    else
-    {
-        include('sms_confirmation_inscription.php');
-    }
+//    if (!empty($email))
+//    {
+//        include ('mail_confirmation_inscription.php');
+//
+//        include('sms_confirmation_inscription.php');
+//    }
+//    else
+//    {
+//        include('sms_confirmation_inscription.php');
+//    }
 
         // Creation du compte du parent
         $mdpTempo = '8a60bc108b21e3acc8400069b979d5dcc09b5bed8fca5f8af44eb08e6b3b907d';
