@@ -72,7 +72,7 @@
                                                                             <div class="form-group">
                                                                                 <label class="form-label">Genre<span class="text-red">*</span></label>
                                                                                 <!-- <input type="text" class="form-control" name="sexe" v-model="newInscription.sexe" required> -->
-                                                                                <select style="background-color:#FDFAF6" name="zone" id="" class="form-control" v-model="newInscription.sexe">
+                                                                                <select style="background-color:#FDFAF6" name="sexe" id="" class="form-control" v-model="newInscription.sexe">
                                                                                     <option value="g">Garcon </option>
                                                                                     <option value="f">Fille</option>
                                                                                 </select>
@@ -189,7 +189,7 @@
                                                                         <label class="form-label" style="text-align:center">Classe</label>
                                                                         <select style="background-color:#FDFAF6" name="codeClasse" id="" class="form-control" v-model="newInscription.code_classe" required>
 <!--                                                                             <option >Selectionner la nouvelle classe</option>-->
-                                                                            <option v-for="ref_classe in selectedNewClasse" :value="ref_classe.code_classe">{{ref_classe.classe}}</option>
+                                                                            <option v-for="ref_classe in selectedNewClasse" :value="ref_classe.code_classe">{{ref_classe.nom_classe}}</option>
                                                                         </select>
                                                                     </div>
                                                                     <!-- </div> -->
@@ -204,48 +204,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="row">
-                                                                <!-- Sans choix de cours -->
-                                                                <div class="row" v-if="newInscription.code_classe && newInscription.id_nouvelle_classe">
-                                                                    <div class="col-12">
-                                                                        <!-- En-tete -->
-                                                                        <div class="row">
-                                                                            <div style="width: 100%; height: 20px; border-bottom: 1px solid; color:#DFDFDE; text-align: center">
-                                                                            <span style="font-size: 20px; background-color: #FBFBFB; color: #283F8B; padding: 0 10px;">
-                                                                                Exemptions (Cours)
-                                                                            </span>
-                                                                            </div>
-                                                                            </br>
-                                                                        </div>
-                                                                        </br>
-                                                                        <!-- champs -->
-                                                                        <div class="row">
-                                                                            </br>
-                                                                            <div class="col-sm-6 col-md-6">
-                                                                                <div class="form-group">
-                                                                                    <label class="form-label">EPS</label>
-                                                                                    <select style="background-color:#FDFAF6" name="eps" id="" class="form-control" v-model="newInscription.eps">
-                                                                                        <option value="apte" selected>Apte</option>
-                                                                                        <option value="inapte">Inapte</option>
-                                                                                    </select>
-                                                                                </div>
-                                                                            </div>
 
-                                                                            <div class="col-sm-6 col-md-6">
-                                                                                <div class="form-group">
-                                                                                    <label class="form-label">Coran</label>
-                                                                                    <select style="background-color:#FDFAF6" name="coran" id="" class="form-control" v-model="newInscription.coran">
-                                                                                        <option value="apte" selected>Apte</option>
-                                                                                        <option value="inapte">Exempté</option>
-                                                                                    </select>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-
-                                                                </div>
-                                                                <!-- Fin avec choix -->
-                                                            </div>
                                                             <div class="row" v-if="newInscription.code_classe && newInscription.id_nouvelle_classe">
 
                                                                 <div class="col-12">
@@ -262,17 +221,6 @@
                                                                     <!-- champs -->
                                                                     <!-- Transport 0  -->
                                                                     <div class="row" v-if="newInscription.transport != 1">
-                                                                        </br>
-                                                                        <div class="col-sm-6 col-md-6">
-                                                                            <div class="form-group">
-                                                                                <label class="form-label">Cantine</label>
-                                                                                <select style="background-color:#FDFAF6" name="cantine" id="" class="form-control" v-model="newInscription.cantine" >
-                                                                                    <option :value="1">OUI</option>
-                                                                                    <option :value="0">NON</option>
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
-
                                                                         <div class="col-sm-6 col-md-6">
                                                                             <div class="form-group">
                                                                                 <label class="form-label">Transport</label>
@@ -286,17 +234,6 @@
                                                                     </div>
                                                                     <!-- Transport 1  -->
                                                                     <div class="row" v-if="newInscription.transport == 1">
-                                                                        </br>
-                                                                        <div class="col-sm-4 col-md-4">
-                                                                            <div class="form-group">
-                                                                                <label class="form-label">Cantine</label>
-                                                                                <select style="background-color:#FDFAF6" name="cantine" id="" class="form-control" v-model="newInscription.cantine">
-                                                                                    <option :value="1">OUI</option>
-                                                                                    <option :value="0">NON</option>
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
-
                                                                         <div class="col-sm-4 col-md-4">
                                                                             <div class="form-group">
                                                                                 <label class="form-label">Transport</label>
@@ -340,34 +277,15 @@
                                                                             </br>
                                                                         </div>
                                                                         </br>
-
-                                                                        <!-- Reduction -->
-                                                                        <!-- classe... -->
-                                                                        <div class="col-xl-12">
-                                                                            <div class="form-group">
-                                                                                <label class="form-label" style="color:blue; font-size:14px; font-weight:bold;text-align:center">Reduction</label>
-                                                                                <select style="background-color:#FFFFFF; color:black; font-size:14px; font-weight:bold; text-align:center" name="reduction"
-                                                                                        class="form-control" v-model="newInscription.reduction" required>
-                                                                                    <option value="0">NON</option>
-                                                                                    <option value="1">OUI</option>
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
-                                                                        <div class="col-xl-12" v-if="newInscription.reduction == 1">
-                                                                            <div class="form-group">
-                                                                                <label class="form-label" style="color:blue; font-size:14px; font-weight:bold;text-align:center">Montant de la reduction</label>
-                                                                                <input type="text" class="form-control" style="color:black; font-size:14px; font-weight:bold; text-align:center" name="montant_reduction" v-model="newInscription.montant_reduction" required>
-                                                                            </div>
-                                                                        </div>
-
                                                                         <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 text-center"
-                                                                             v-if="newInscription.reduction == 0 || newInscription.reduction == 1 && newInscription.montant_reduction">
+                                                                             >
+<!--                                                                             v-if="newInscription.zone && newInscription.transport && newInscription.id_nouvelle_classe">-->
                                                                             <div class="card" style="background-color: #F1F6F9">
                                                                                 <div class="card-header">
                                                                                     <div class="card-title">Recapitulatif des frais </div>
                                                                                 </div>
+                                                                                <br/>
                                                                                 <div class="card-body py-2">
-
                                                                                     <div class="table-responsive">
                                                                                         <table class="table table-borderless text-nowrap mb-0">
                                                                                             <tbody>
@@ -387,12 +305,11 @@
                                                                                                         <div class="card-body" style="background-color:#FBFBFB">
                                                                                                             <div class="row">
                                                                                                                 <div class="col">Droit d'inscription</div>
-                                                                                                                <div class="col">Pharmacie</div>
+
                                                                                                                 <div class="col">Total</div>
                                                                                                             </div>
                                                                                                             <div class="row">
                                                                                                                 <div class="col">{{ fraisIncription.droit_inscription ? fraisIncription.droit_inscription + ' F' : 'N/A' }}</div>
-                                                                                                                <div class="col">{{ fraisIncription.pharmacie ? fraisIncription.pharmacie + ' F' : 'N/A' }}</div>
                                                                                                                 <div class="col">{{ fraisIncription.total ? fraisIncription.total + ' F' : 'N/A' }}</div>
                                                                                                             </div>
 
@@ -400,7 +317,7 @@
 
                                                                                                     </div>
                                                                                                 </div>
-                                                                                                <!-- Tenue -->
+<!--                                                                                                 Tenue -->
                                                                                                 <div class="card card-collapsed" v-for="fraisIncription in fraisInscriptionClasse">
                                                                                                     <div class="card-header" style="background-color:#FFFFFF; width:100%">
 
@@ -429,7 +346,9 @@
                                                                                                     </div>                                                                                                                    <!-- details -->
 
                                                                                                 </div>
+
                                                                                     </div>
+
                                                                                     <div class="row">
 
                                                                                         <div class="card card-collapsed">
@@ -536,18 +455,6 @@
                                                                         <div class="form-group">
                                                                             <label class="form-label">Scolarite</label>
                                                                             <input type="number" style="background-color:#F9F2ED ; font-size:17px; color:black; font-weight:bold" v-model="totalScolarite" class="form-control" name="fraisScolariteVerse" disabled>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-sm-3 col-md-3" v-if="newInscription.cantine">
-                                                                        <div class="form-group">
-                                                                            <label class="form-label">Cantine</label>
-                                                                            <input type="number" style="background-color:#F9F2ED ; font-size:17px; color:black; font-weight:bold" v-model="totalCantine" class="form-control" name="fraisCantineVerse" disabled>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="col-sm-3 col-md-3" v-if="!newInscription.cantine">
-                                                                        <div class="form-group">
-                                                                            <label class="form-label">Cantine</label>
-                                                                            <input type="number" style="background-color:#F9F2ED ; font-size:17px; color:black; font-weight:bold" v-model="totalCantine" class="form-control" name="fraisCantineVerse" disabled>
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-sm-3 col-md-3" v-if="newInscription.transport">
