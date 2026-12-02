@@ -1,0 +1,23 @@
+if (isset($_POST['envoyerMessage']))
+{
+
+    $message=$_POST['message'];
+    $matriculeEleve=$_POST['matricule'];
+    $typeDestinataire=$_POST['typeDestinataire'];
+
+    $getInfosParent = mysqli_query($con, "SELECT * FROM parents where matriculeEleve='$matriculeEleve'");
+    
+    while ($row = mysqli_fetch_array($getInfosParent)) { 
+        $prenomParent=$row['prenomParent'];
+        $nomParent=$row['nomParent'];
+        $telephoneParent=$row['telephone'];
+        }
+
+    // echo $matriculeEleve.'</br>'; 
+    // echo $typeDestinataire.'</br>'; 
+    // echo $prenomParent.'</br>';    
+    // echo $nomParent.'</br>'; 
+    // echo $telephoneParent.'</br>'; 
+    // echo $message.'</br>'; 
+
+    // die;

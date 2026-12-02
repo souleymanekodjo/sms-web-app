@@ -1,0 +1,29 @@
+[07-Oct-2023 00:33:29 UTC] PHP Warning:  mysqli::__construct(): (28000/1045): Access denied for user 'root'@'localhost' (using password: YES) in /home/guediawa/public_html/erudits/decisionnel/config/app.php on line 10
+[07-Oct-2023 00:37:11 UTC] PHP Notice:  Undefined variable: dBName24 in /home/guediawa/public_html/erudits/decisionnel/config/app.php on line 15
+[07-Oct-2023 00:48:06 UTC] PHP Notice:  Undefined variable: dBName24 in /home/guediawa/public_html/erudits/decisionnel/config/app.php on line 15
+[07-Oct-2023 01:16:44 UTC] PHP Notice:  Undefined variable: dBName24 in /home/guediawa/public_html/erudits/decisionnel/config/app.php on line 15
+[07-Oct-2023 01:18:52 UTC] PHP Notice:  Undefined variable: dBName24 in /home/guediawa/public_html/erudits/decisionnel/config/app.php on line 15
+[07-Oct-2023 01:40:17 UTC] PHP Notice:  Undefined variable: dBName24 in /home/guediawa/public_html/erudits/decisionnel/config/app.php on line 15
+[07-Oct-2023 03:23:03 UTC] PHP Warning:  mysqli::__construct(): (28000/1045): Access denied for user 'guediawa_erudits'@'localhost' (using password: YES) in /home/guediawa/public_html/erudits/decisionnel/config/app.php on line 9
+[30-Oct-2023 15:56:07 Africa/Dakar] PHP Notice:  Undefined variable: a.ndoye@erudits.sn in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:52:50 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:53:00 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:53:19 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:53:34 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:53:48 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:53:48 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:54:00 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:55:11 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:56:02 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:56:11 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:59:08 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 10:59:16 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 11:00:06 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 11:00:20 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 12:24:43 Africa/Dakar] PHP Notice:  Undefined variable:   in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 49
+[07-Nov-2023 13:57:38 Africa/Dakar] PHP Warning:  mysqli_num_rows() expects parameter 1 to be mysqli_result, bool given in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 63
+[07-Nov-2023 14:00:24 Africa/Dakar] PHP Warning:  mysqli_num_rows() expects parameter 1 to be mysqli_result, bool given in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 63
+[07-Nov-2023 18:59:15 Africa/Dakar] PHP Warning:  mysqli_num_rows() expects parameter 1 to be mysqli_result, bool given in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 63
+[07-Nov-2023 19:00:28 Africa/Dakar] PHP Warning:  mysqli_num_rows() expects parameter 1 to be mysqli_result, bool given in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 63
+[07-Nov-2023 19:01:33 Africa/Dakar] PHP Warning:  mysqli_num_rows() expects parameter 1 to be mysqli_result, bool given in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 63
+[09-Nov-2023 16:25:17 Africa/Dakar] PHP Warning:  mysqli_num_rows() expects parameter 1 to be mysqli_result, bool given in /home/guediawa/public_html/erudits/decisionnel/controllers/dossier_eleve_controller.php on line 63
