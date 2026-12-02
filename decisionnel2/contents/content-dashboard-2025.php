@@ -88,7 +88,7 @@ if ($getPayementsWs) {
         $cumule_repro = 0;
     }
 } else {
-    echo "Error: " . mysqli_error($con);
+    //echo "Error: " . mysqli_error($con);
 }
 
 $encaissements_inscription=$cumule_inscription+$cumule_tenue+$cumule_pharmacie+$cumule_repro;

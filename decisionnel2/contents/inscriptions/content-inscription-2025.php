@@ -250,7 +250,7 @@
                                                                              </div>
                                                                          </div>
                                                                      </div>
-                                                                    
+
                                                                     <div class="col-lg-12 col-xl-12 col-sm-12 col-md-12 text-center" v-if="newInscription.transport==0 || newInscription.transport && newInscription.transport==1 && newInscription.zone">
                                                                             <div class="card" style="background-color: #F1F6F9">
                                                                                 <div class="card-header">
@@ -270,7 +270,6 @@
                                                                                                                     <h3 class="card-title">Frais d'inscription</h3>
                                                                                                                     <div class="card-options">
                                                                                                                     <h3 class="card-title" style="color:black">{{tarifsClasseFi}} F</h3>
-                                                                                                                        
                                                                                                                     </div>
                                                                                                                 </div>                                                                                                             
                                                                                                             </div> 

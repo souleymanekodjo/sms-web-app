@@ -6,19 +6,19 @@
 
 if ($action == 'getInfosEleves') {
     $sql = $con->query("SELECT 
-    eleves24.prenomEleve,
-    eleves24.nomEleve,
-    eleves24.dateNaissanceEleve,
-    eleves24.lieuN,
-    eleves24.sexe,
-    eleves24.matricule,
+    eleves25.prenomEleve,
+    eleves25.nomEleve,
+    eleves25.dateNaissanceEleve,
+    eleves25.lieuN,
+    eleves25.sexe,
+    eleves25.matricule,
     classes2023.nom_classe,
     classes2023.idClasse,
     parents.prenomParent,
     parents.nomParent,
     parents.email,
     parents.telephone
-    FROM eleves24 INNER JOIN parents ON eleves24.matricule=parents.matriculeEleve inner JOIN classes2023 ON classes2023.idClasse=eleves24.idClasse;");
+    FROM eleves25 INNER JOIN parents ON eleves25.matricule=parents.matriculeEleve inner JOIN classes2023 ON classes2023.idClasse=eleves25.idClasse;");
 
     if (!$sql) {
         $result['error'] = "Impossible de lire les donnees ";
@@ -1598,9 +1598,8 @@ if ($action == 'readEnseignants') {
                     }
                 }
                 // READ ACTION - Eleves 2023
-
                 if ($action == 'getAllEleves2024') {
-                    $sql = $con->query("SELECT * FROM eleves24 where anneeScolaire='2022-2023'");
+                    $sql = $con->query("SELECT * FROM eleves25 where anneeScolaire='2022-2023'");
             
                     if (!$sql) {
                         $result['error'] = "Impossible de lire les donnees ";
@@ -1615,7 +1614,30 @@ if ($action == 'readEnseignants') {
             
                         $result['eleves'] = $eleves;
                     }
+
                 }
+                // READ ACTION - ELeves 2024
+                // READ ACTION - Eleves 2023
+                if ($action == 'getAllEleves2025') {
+                    $sql = $con->query("SELECT * FROM eleves25 where anneeScolaire='2023-2024'");
+
+                    if (!$sql) {
+                        $result['error'] = "Impossible de lire les donnees ";
+                        $result['message'] = "Impossible de lire les donnees !";
+                    } else {
+                        $result['error'] = false;
+                        $eleves = [];
+
+                        while ($row = $sql->fetch_assoc()) {
+                            array_push($eleves, $row);
+                        }
+
+                        $result['eleves'] = $eleves;
+                    }
+
+                }
+
+
         
         // READ ACTION - Eleves 2022
 

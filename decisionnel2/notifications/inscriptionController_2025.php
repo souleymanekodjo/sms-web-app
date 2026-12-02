@@ -3,11 +3,6 @@ include('../config/app_2024.php');
 
 if (isset($_POST['validerInscription'])) {
     try {
-// echo 'Go head !';die;
-//    print_r($_POST);
-//    die;
-// Eleve
-// $matricule= $_POST['matricule'];
         $prenomEleve = $_POST['prenomEleve'];
         $nomEleve = $_POST['nomEleve'];
         $dateN = $_POST['ddn'];
@@ -91,72 +86,28 @@ if (isset($_POST['validerInscription'])) {
         }
 
         if (count($matricules24) > 0) {
-            // echo 'matricule 24 existe !';
+            // //echo 'matricule 24 existe !';
             $lastMatricule = max($matricules24);
             $matricule = $lastMatricule + 1;
             $matricule_parent = $matricule . '9';
         } else {
-            // echo 'matricule 24 existe pas !';
+            // //echo 'matricule 24 existe pas !';
             $matricule = 24001;
-            echo "New Matricule 24 : " . $matricule;
 
         }
 
-        echo '</br>******** Eleve *********</br></br>';
-        echo 'Matricule: ' . $matricule . '</br>';
-        echo 'Prenom: ' . $prenomEleve . '</br>';
-        echo 'Nom : ' . $nomEleve . '</br>';
-        echo 'Date de Naissance: ' . $dateN . '</br>';
-        echo 'Localite : ' . $localite . '</br>';
-        echo 'Genre: ' . $sexe . '</br>';
-        echo 'Id nouvelle classe: ' . $id_nouvelle_classe . '</br>';
-// echo 'Code Classe: '.$code_classe.'</br>';
-
-        echo '</br>******** Parents *********</br></br>';
-        echo 'Prenom: ' . $prenomParent . '</br>';
-        echo 'Nom : ' . $nomParent . '</br>';
-        echo 'Telephone : ' . $telephone . '</br>';
-        echo 'Email : ' . $email . '</br></br>';
-
-        echo '</br>******** Abonnements *********</br></br>';
-        if (isset($transport) && isset($zone)) {
-            echo 'Transport : ' . $transport . '</br>';
-            echo 'Zone : ' . $zone . '</br></br>';
-        }
-
-        echo '</br>******** Paiements *********</br></br>';
-        echo 'Frais Inscription : ' . $frais_inscription . '</br>';
-        echo 'Scolarite : ' . $frais_scolarite . '</br>';
-        echo 'Total verse : ' . $total_verse . '</br>';
-        echo 'Frais Transport : ' . $frais_transport . '</br>';
-
-
-        // Update Student Information
-
-//        $updateStudentSQL = "UPDATE eleves25 SET prenomEleve='$prenomEleve', nomEleve='$nomEleve', dateNaissanceEleve='$dateN', lieuN='$lieuN', sexe='$sexe', anneeScolaire='2024-2025', idClasse='$id_nouvelle_classe', code_localite='$localite', eps='1' WHERE matricule='$matricule'";
-//        if (!$con->query($updateStudentSQL)) {
-//            die("Error updating student: " . $con->error);
-//        }
-        //// Insert Student Information
         $insertStudentSQL = "INSERT INTO eleves25 (matricule, prenomEleve, nomEleve, dateNaissanceEleve, lieuN, sexe, anneeScolaire, idClasse, code_localite) VALUES ('$matricule', '$prenomEleve', '$nomEleve', '$dateN', '$lieuN', '$sexe', '2024-2025', '$id_nouvelle_classe', '$localite')";
         if (!$con->query($insertStudentSQL)) {
             throw new Exception("Error inserting student: " . $con->error);
         }
-
-//        // Update Parent Information
-//        $updateParentSQL = "UPDATE parents SET prenomParent='$prenomParent', nomParent='$nomEleve', telephone='$telephone', email='$email' WHERE matriculeEleve='$matricule'";
-//        if (!$con->query($updateParentSQL)) {
-//            die("Error updating parent: " . $con->error);
-//        }
-
-            // Insert Parent Information
+        // Insert Parent Information
         $insertParentSQL = "INSERT INTO parents (matriculeEleve, prenomParent, nomParent, telephone, email) VALUES ('$matricule', '$prenomParent', '$nomParent', '$telephone', '$email')";
         if (!$con->query($insertParentSQL)) {
             throw new Exception("Error inserting parent: " . $con->error);
         }
 
 
-        // echo 'Done' ; die;
+        // //echo 'Done' ; die;
         // Persiste Paiements
         //integrale
 
@@ -180,26 +131,48 @@ if (isset($_POST['validerInscription'])) {
         // Montant a payer
         // montant a payer : matricule , frais_inscription , scolarite
         $sql = $con->query("DELETE FROM `m_a_payer_inscription` WHERE matricule='$matricule'");
-        $sql = $con->query("INSERT INTO `m_a_payer_inscription` (`matricule`, `$frais_inscription`, `scolarite`, `total`) 
-        VALUES ('$matricule', '$frais_inscription', '$frais_scolarite', '$total_verse')");
+        $querySql = "INSERT INTO `m_a_payer_inscription` (`matricule`, `frais_inscription`, `scolarite`, `total`) 
+        VALUES ('$matricule', '$frais_inscription', '$frais_scolarite_a_verser', '$total_verse')" ;
+        $sql = $con->query($querySql);
+
+        if (!$sql) throw new Exception("Error inserting paiement inscription m_a_payer_inscription: " . $con->error);
+
 
         // Montants paye
         $total_inscription = $total_verse;
 
         // Recuperation des inscriptions detaillés
         $sql = $con->query("DELETE FROM `m_paye_inscription` WHERE matricule='$matricule'");
+        if (!$sql) throw new Exception("Error inserting paiement inscription m_paye_inscription: " . $con->error);
+        if(!$sql){
+            throw new Exception("Error inserting paiement inscription m_paye_inscription: " . $con->error);
+        }
         $sql = $con->query("INSERT INTO `m_paye_inscription` (`matricule`, `frais_inscription`, `scolarite`,  `total`, `date_paiement`) 
         VALUES ('$matricule', '$frais_inscription', '$frais_scolarite',  '$total_verse', '$date_saisie')");
+        if (!$sql) throw new Exception("Error inserting paiement inscription m_paye_inscription 1: " . $con->error);
 
         // Reference
         $sql = $con->query("DELETE FROM `m_paye_inscription_ref` WHERE matricule='$matricule'");
+        if(!$sql){
+            throw new Exception("Error inserting paiement inscription m_paye_inscription_ref 2: " . $con->error);
+        }
         $sql = $con->query("INSERT INTO `m_paye_inscription_ref` (`matricule`, `droit_inscription`, `scolarite`, `total`, `date_paiement`) 
-        VALUES ('$matricule', '$frais_inscription', '$frais_scolarite',$total_verse', '$date_saisie')");
+        VALUES ('$matricule', '$frais_inscription', '$frais_scolarite_a_verser', '$total_verse', '$date_saisie')");
+
+        if (!$sql) {
+            throw new Exception("Error inserting paiement inscription m_paye_inscription_ref 3: " . $con->error);
+        }
 
         // Paiments Scolarite
         // Nettoyer les montants a payer pour le matricule en cours
         $sql = $con->query("DELETE FROM `m_a_payer_scolarite_mensuel` WHERE matricule='$matricule'");
+        if(!$sql){
+            throw new Exception("Error inserting paiement inscription m_a_payer_scolarite_mensuel: " . $con->error);
+        }
         $sql = $con->query("DELETE FROM `m_a_payer_scolarite_mensuel_ref` WHERE matricule='$matricule'");
+        if(!$sql){
+            throw new Exception("Error inserting paiement inscription m_a_payer_scolarite_mensuel_ref: " . $con->error);
+        }
 
         // Octobre
         $sql = $con->query("INSERT INTO `m_a_payer_scolarite_mensuel` (`matricule`, `mois`, `scolarite`, `reliquat`, `total`) 
@@ -282,62 +255,48 @@ if (isset($_POST['validerInscription'])) {
         VALUES ('$matricule', 'Octobre', '$frais_scolarite', '0', '$frais_scolarite', '$dateDuJour', 'Espece', ' ')");
 
 
-        // echo 'Done pour integrale !!!';
+        // //echo 'Done pour integrale !!!';
 
 
-        //include('generer_documents_inscription_2024.php');
+        include('generer_documents_inscription_2024.php');
 
-        //    // Generer les documents
-        //    if ($frequencePaiements == 1 || $frequencePaiements == 1 )
-        //    {
-        //        include('generer_documents_inscription.php');
-        //    }
-        //    if ($frequencePaiements == 3 )
-        //    {
-        //        include('generer_documents_inscription_p_a.php');
-        //    }
+        // Generer les documents
+//        if ($frequencePaiements == 1 || $frequencePaiements == 1 ) {
+//            include('generer_documents_inscription.php');
+//        }
+//        if ($frequencePaiements == 3 ) {
+//            include('generer_documents_inscription_p_a.php');
+//        }
 
-        // Envoyer le mail
+    if (!empty($email))
+    {
+        include ('mail_confirmation_inscription.php');
 
-//    if (!empty($email))
-//    {
-//        include ('mail_confirmation_inscription.php');
-//
-//        include('sms_confirmation_inscription.php');
-//    }
-//    else
-//    {
-//        include('sms_confirmation_inscription.php');
-//    }
-
+        include('sms_confirmation_inscription.php');
+    }
+    else
+    {
+        include('sms_confirmation_inscription.php');
+    }
         // Creation du compte du parent
         $mdpTempo = '8a60bc108b21e3acc8400069b979d5dcc09b5bed8fca5f8af44eb08e6b3b907d';
-
         $verifDoublon = mysqli_query($con, "SELECT * FROM `usersParents` where email='$email'");
-
         if (mysqli_num_rows($verifDoublon) > 0) {
             $sql = mysqli_query($con, "UPDATE `usersParents` SET prenom='$prenomParent', nom='$nomParent', telephone='$telephone', password='$mdpTempo', date_c='$dateDuJour' WHERE email='$email'");
         } else {
             $sql = mysqli_query($con, "INSERT INTO `usersParents` (`prenom`, `nom`, `telephone`, `email`, `password`, `date_c`) 
         VALUES ('$prenomParent', '$nomParent', '$telephone', '$email', '$mdpTempo', '$dateDuJour')");
         }
-
         $_SESSION['errorMsg'] = false;
         $_SESSION['successMsg'] = true;
         $_SESSION['message'] = "Inscription prise en compte avec succès ! ";
         header("Location: ../inscription_2025");
 
-
     }catch(Exception $e){
-        print_r($e->getMessage());
-        die();
             $_SESSION['errorMsg'] = true;
             $_SESSION['successMsg'] = false;
             $_SESSION['message'] = "Erreur lors de l'inscription ! ";
             header("Location: ../inscription_2025");
     }
-
 }
-
-
 ?>
