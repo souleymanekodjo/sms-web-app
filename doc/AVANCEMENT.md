@@ -28,3 +28,12 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - L'inscription entre dans les classes de l'année scolaire en cours ; l'âge minimal est contrôlé au 31/12 de cette année (RG-ADM-01), dérogation réservée à la direction.
 - Les échéances déjà passées à la date d'inscription sont reportées à cette date (pas de retard artificiel pour un nouvel élève).
 - Onglets de la fiche élève Présence, Scolarité, Finances, Communication : emplacements affichés « à venir », réalisés dans les passes 3, 4 et 6.
+| 3 | Présences (vue du jour, appel avec validation et SMS aux familles, absences à justifier, justificatifs), onglet Présence de la fiche élève, centre « À traiter », tableaux de bord global et par cycle | fait |
+
+### Écarts connus avec la maquette (passe 3)
+
+- « À traiter » : 16 tâches ouvertes dans la vue globale (les justificatifs et absences sans justificatif sont séparés par cycle pour respecter les droits) contre 8 sur la maquette.
+- Le secrétariat ne fait que consulter les présences (SFD § 4.2) : la justification d'une absence est réservée à la direction, aux directeurs de cycle, enseignants et surveillants.
+- Taux de présence d'un élève de démonstration (Aïcha Traoré) : 87 % (données aléatoires de la base) contre 95 % sur la maquette.
+- Dashboards des cycles : un seul gabarit adaptable (classes, bulletins, actions rapides) ; les blocs spécifiques à la crèche (journal) et à la maternelle (carnet) viendront avec la passe 5.
+- « Encaissé en novembre » : pourcentage = encaissé ÷ (encaissé + reste dû échu).
