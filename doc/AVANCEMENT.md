@@ -54,3 +54,9 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Les rubriques « Frais de scolarité » et « Équipe et accès » des paramètres arrivent avec les passes 6 et 7.
 - Un niveau qui compte des élèves ne peut pas être désactivé ; une matière avec notes ne peut plus être retirée d'un niveau.
 - Les modifications de coefficients et de formule s'appliquent aux prochains calculs (les moyennes sont recalculées à la demande, pas figées).
+| 5a | Incidents : registre, déclaration avec recherche d'élève, information de la famille (message simulé), lecture, signature demandée, suivi disciplinaire, clôture | fait |
+
+### Écarts connus avec la maquette (passe 5a)
+
+- Le bouton « Marquer comme lu (démo) » simule l'accusé de lecture de la famille, qui viendrait normalement du portail parent.
+- L'exclusion temporaire est réservée à la fonction Direction (règle posée en autonomie, non précisée par le SFD).
