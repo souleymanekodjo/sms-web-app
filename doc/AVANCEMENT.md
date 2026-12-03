@@ -89,4 +89,13 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Une annonce programmée ne part pas toute seule (pas d'horloge d'arrière-plan) : « Envoyer maintenant » la déclenche ; l'envoi d'une annonce ne génère pas un message simulé par famille pour ne pas saturer la boîte d'envoi de démonstration.
 - Les pièces jointes sont représentées par un nom de fichier (pas d'envoi réel) ; l'onglet « Archivés » de la maquette n'est pas reproduit.
 - Les destinataires d'une annonce sont comptés en élèves concernés (un message par élève).
+| 6c | Calendrier : vues mois, semaine et liste, filtre par cycle, « À venir », ajout, modification et suppression d'événements (cycles, visibilité famille, rappel), rappel aux familles (annonce générée) | fait |
+
+### Écarts connus avec la maquette (passe 6c)
+
+- Les événements générés par les périodes de l'année (début de trimestre, clôture des notes, conseils, remise des bulletins) sont en lecture seule : ils se modifient dans Paramètres › Périodes et notation.
+- Un événement se crée pour des cycles entiers (pas de ciblage par classe dans le formulaire, même si le modèle le permet).
+- Le rappel automatique (J-1, J-2, J-7) est enregistré avec l'événement mais ne part pas seul : le bouton « Envoyer un rappel aux familles » crée l'annonce correspondante dans la communication.
+- Les droits de création suivent ceux des annonces : directeur de cycle (son cycle), secrétariat et direction (tous les cycles).
+- Une journée de vacances répète le titre sur chaque jour du bandeau (pas de bandeau continu sur plusieurs jours).
 
