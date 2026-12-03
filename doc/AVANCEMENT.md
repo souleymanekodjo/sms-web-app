@@ -45,3 +45,12 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Une exception de composition (SFD § 8.1) est accordée par la direction ou le directeur de cycle, avec motif obligatoire ; elle est tracée dans le journal.
 - Les notes sont verrouillées à l'étape « Validé » ; seule la direction peut encore les corriger.
 - L'impression passe par le navigateur (Imprimer / PDF) sur la zone du bulletin, sans génération de PDF côté serveur.
+| 4b | Emploi du temps (vues classe / enseignant / salle, glisser-déposer avec détection des conflits, ajout et suppression de cours, impression, remplacements d'enseignants absents) ; paramètres (établissement, cycles et niveaux, matières et coefficients, périodes et notation) | fait |
+
+### Écarts connus avec la maquette (passe 4b)
+
+- Le jeu de démonstration ne contient aucun conflit d'emploi du temps (la maquette en montre un volontairement) : un conflit apparaît dès qu'un cours est déplacé sur une salle ou un enseignant occupé.
+- Le terrain de sport est une salle partagée : plusieurs classes peuvent l'occuper en même temps sans conflit.
+- Les rubriques « Frais de scolarité » et « Équipe et accès » des paramètres arrivent avec les passes 6 et 7.
+- Un niveau qui compte des élèves ne peut pas être désactivé ; une matière avec notes ne peut plus être retirée d'un niveau.
+- Les modifications de coefficients et de formule s'appliquent aux prochains calculs (les moyennes sont recalculées à la demande, pas figées).
