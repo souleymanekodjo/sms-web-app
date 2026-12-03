@@ -124,3 +124,9 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Les montants des frais restent dans la grille des frais (Finances) ; la rubrique de paramètres regroupe les règles et renvoie vers cette grille.
 - Seule la direction modifie les règles ; les profils qui consultent les paramètres les voient en lecture seule.
 - Les valeurs sont lues par les calculs à chaque requête, sauf les relances automatiques et la déconnexion après inactivité, qui restent fixées côté démonstration (pas d'horloge d'arrière-plan).
+
+## Bilan
+
+Les passes 0 à 7 couvrent l'ensemble du menu de la maquette. 181 tests (calculs, droits, faux backend, architecture, charte de couleurs) passent ;
+un balayage de toutes les routes dans les six espaces (vue globale et cinq cycles) ne produit aucune erreur de console.
+Pistes restantes : portail parent (hors périmètre du back-office), tâches d'arrière-plan (relances et annonces programmées), génération de PDF côté serveur, branchement d'un vrai backend (retirer l'intercepteur dans `app.config.ts`).
