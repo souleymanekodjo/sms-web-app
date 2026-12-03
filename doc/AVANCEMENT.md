@@ -108,3 +108,12 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Un ajustement identique au droit par défaut de la fonction est supprimé automatiquement ; les ajustements s'appliquent à l'ensemble des cycles du membre (pas de granularité par cycle).
 - Une fonction qui compte des membres ne peut pas être supprimée ; les fonctions système (les neuf de départ) non plus.
 - Un membre suspendu perd sa session immédiatement (réponse 401).
+| 7b | Rapports : onglets Académique (taux de réussite, moyenne de l'établissement, élèves en difficulté, moyenne par classe, élèves à suivre), Présence, Finances (recouvrement par cycle, modes de paiement), Effectifs ; choix de la période, export Excel et PDF | fait |
+
+### Écarts connus avec la maquette (passe 7b)
+
+- Les moyennes portent sur tous les élèves notés de la période (pas seulement les notes publiées) ; le jeu de démonstration donne 78,1 % de réussite et 11,5 de moyenne au lieu de 78 % et 12,6.
+- La maternelle affiche la part de domaines « acquis » du carnet de développement ; la crèche n'a ni moyenne ni pourcentage.
+- Chaque rapport est limité aux cycles que le profil peut consulter (le directeur de cycle ne voit que son cycle) ; l'export est réservé au niveau « Exporter » du domaine Rapports.
+- L'export Excel produit un fichier .xls (SpreadsheetML) par onglet, avec la liste complète des élèves à suivre en plus ; l'export PDF passe par l'impression du navigateur sur la zone du rapport.
+- Les rapports de présence et de finances sont ajoutés par rapport à la maquette, qui ne détaille que l'onglet Académique ; leurs indicateurs suivent les règles du SFD (§ 8.6 et § 8.7).
