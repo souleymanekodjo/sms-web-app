@@ -80,4 +80,13 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Le changement d'un montant dans la grille des frais n'affecte pas les échéanciers déjà générés.
 - Les relances automatiques (J-3, J+7, J+15) ne sont pas planifiées : « Relancer les impayés » envoie les SMS à la demande, une fois par semaine au plus par famille.
 - Le reçu est imprimé via le navigateur (Imprimer / PDF) ; pas de génération de PDF serveur.
+| 6b | Communication : conversations avec les familles (liste, fil, modèles de message, pièce jointe nommée, envoi par application/WhatsApp/SMS simulé, lecture), annonces (établissement, cycle, niveau, classe ; envoi, programmation, brouillon, réponse demandée, suivi des lectures), onglet Communication de la fiche élève | fait |
+
+### Écarts connus avec la maquette (passe 6b)
+
+- Les réponses des familles viendraient du portail parent : le bouton « Simuler une réponse » (démo) en crée une dans le fil.
+- Une annonce à un cycle, à un niveau ou à l'établissement exige la permission « annonce à un cycle » (directeur de cycle, direction) ou des droits sur tous les cycles (secrétariat) ; un enseignant n'écrit qu'à ses classes. Règle posée en autonomie.
+- Une annonce programmée ne part pas toute seule (pas d'horloge d'arrière-plan) : « Envoyer maintenant » la déclenche ; l'envoi d'une annonce ne génère pas un message simulé par famille pour ne pas saturer la boîte d'envoi de démonstration.
+- Les pièces jointes sont représentées par un nom de fichier (pas d'envoi réel) ; l'onglet « Archivés » de la maquette n'est pas reproduit.
+- Les destinataires d'une annonce sont comptés en élèves concernés (un message par élève).
 
