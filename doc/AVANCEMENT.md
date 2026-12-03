@@ -20,3 +20,11 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 |---|---|---|
 | 0 | Socle : tokens, styles, kb-data-table, pipes, architecture.spec, charte-couleurs.spec | fait |
 | 1 | Données de démonstration (486 élèves), calculs SFD § 8, modèle de droits § 4, faux backend, auth, shell (barre latérale, fil d'Ariane, Ctrl K, notifications, sélecteur d'espace), menu par droits, portail de connexion | fait |
+| 2 | Élèves et familles (liste, fiche à onglets, documents, historique), classes (liste, détail), admissions (liste par étapes, assistant d'inscription en 7 étapes avec brouillon automatique, dossier avec pièces, transitions, inscription définitive → fiche élève + échéancier + SMS simulé) | fait |
+
+### Écarts connus avec la maquette (passe 2)
+
+- Effectifs et noms de classes du jeu de démonstration légèrement différents (rang « sur 31 » au lieu de « sur 26 », badge « À traiter » à 16 au lieu de 6, compteurs d'admissions).
+- L'inscription entre dans les classes de l'année scolaire en cours ; l'âge minimal est contrôlé au 31/12 de cette année (RG-ADM-01), dérogation réservée à la direction.
+- Les échéances déjà passées à la date d'inscription sont reportées à cette date (pas de retard artificiel pour un nouvel élève).
+- Onglets de la fiche élève Présence, Scolarité, Finances, Communication : emplacements affichés « à venir », réalisés dans les passes 3, 4 et 6.
