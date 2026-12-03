@@ -117,3 +117,10 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Chaque rapport est limité aux cycles que le profil peut consulter (le directeur de cycle ne voit que son cycle) ; l'export est réservé au niveau « Exporter » du domaine Rapports.
 - L'export Excel produit un fichier .xls (SpreadsheetML) par onglet, avec la liste complète des élèves à suivre en plus ; l'export PDF passe par l'impression du navigateur sur la zone du rapport.
 - Les rapports de présence et de finances sont ajoutés par rapport à la maquette, qui ne détaille que l'onglet Académique ; leurs indicateurs suivent les règles du SFD (§ 8.6 et § 8.7).
+| 7c | Paramètres : rubrique « Frais et règles de gestion » (impayé, remise fratrie, paiement partiel, expiration Mobile Money, jours de relance, présences, admissions, classes, documents, communication, session) avec validation et journal ; lien vers Équipe et accès | fait |
+
+### Écarts connus avec la maquette (passe 7c)
+
+- Les montants des frais restent dans la grille des frais (Finances) ; la rubrique de paramètres regroupe les règles et renvoie vers cette grille.
+- Seule la direction modifie les règles ; les profils qui consultent les paramètres les voient en lecture seule.
+- Les valeurs sont lues par les calculs à chaque requête, sauf les relances automatiques et la déconnexion après inactivité, qui restent fixées côté démonstration (pas d'horloge d'arrière-plan).
