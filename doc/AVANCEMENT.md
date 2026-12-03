@@ -98,4 +98,13 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Le rappel automatique (J-1, J-2, J-7) est enregistré avec l'événement mais ne part pas seul : le bouton « Envoyer un rappel aux familles » crée l'annonce correspondante dans la communication.
 - Les droits de création suivent ceux des annonces : directeur de cycle (son cycle), secrétariat et direction (tous les cycles).
 - Une journée de vacances répète le titre sur chaque jour du bandeau (pas de bandeau continu sur plusieurs jours).
+| 7a | Équipe et accès : liste des membres (filtres, ajout avec invitation SMS), fonctions et droits par domaine, permissions détaillées, fiche membre (profil, droits effectifs, ajustements, classes, activité, suspension, réactivation, renvoi d'invitation), journal d'audit | fait |
 
+### Écarts connus avec la maquette (passe 7a)
+
+- L'invitation envoie un SMS simulé (boîte d'envoi de démonstration) ; le code d'activation affiché (482 913) est fictif et il n'y a pas de réinitialisation de mot de passe.
+- Seule la fonction Direction (permission `equipe.fonctions`) modifie les fonctions et les domaines sensibles (équipe, paramètres) d'un membre.
+- La fonction Direction est immuable ; le dernier compte Direction ne peut être ni suspendu ni rétrogradé ; on ne modifie pas son propre accès.
+- Un ajustement identique au droit par défaut de la fonction est supprimé automatiquement ; les ajustements s'appliquent à l'ensemble des cycles du membre (pas de granularité par cycle).
+- Une fonction qui compte des membres ne peut pas être supprimée ; les fonctions système (les neuf de départ) non plus.
+- Un membre suspendu perd sa session immédiatement (réponse 401).
