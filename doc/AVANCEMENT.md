@@ -69,3 +69,15 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Une éducatrice ne voit que son groupe (titulaire ou affectation), les autres groupes répondent 403.
 - « Générer les carnets PDF » et « Envoyer une photo aux familles » ne sont pas reproduits (pas de fichiers) ; un message texte aux familles est disponible à la place.
 - Un résultat d'examen ne peut être saisi que si le dossier est complet et l'identité vérifiée (règle posée en autonomie).
+| 6a | Finances : tableau de bord du jour et du mois, paiements (espèces, Orange/Moov Money avec confirmation simulée et expiration, virements), caisse (ouverture, clôture avec écart commenté), échéances et impayés avec relance SMS, rapprochement des virements avec suggestions, grille des frais, annulation avec contre-reçu, remises motivées, reçu imprimable, onglet Finances de la fiche élève | fait |
+
+### Écarts connus avec la maquette (passe 6a)
+
+- Totaux annuels d'Aïcha Traoré : 367 500 F (frais du jeu de démonstration) au lieu de 455 000 F ; les montants d'encaissement du mois diffèrent aussi.
+- Mobile Money : le payeur ne reçoit pas de vrai message USSD ; une fenêtre permet de simuler la réponse de l'opérateur (validé ou refusé). Sans réponse, la demande expire au bout de 15 minutes simulées.
+- Les espèces ne s'encaissent que si la caisse du jour est ouverte ; la clôture est réservée à la comptabilité et à la direction (écart non nul : commentaire obligatoire).
+- Un paiement partiel est réparti dans l'ordre des échéances ; un montant supérieur au reste dû est refusé.
+- Le changement d'un montant dans la grille des frais n'affecte pas les échéanciers déjà générés.
+- Les relances automatiques (J-3, J+7, J+15) ne sont pas planifiées : « Relancer les impayés » envoie les SMS à la demande, une fois par semaine au plus par famille.
+- Le reçu est imprimé via le navigateur (Imprimer / PDF) ; pas de génération de PDF serveur.
+
