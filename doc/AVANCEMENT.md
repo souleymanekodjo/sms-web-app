@@ -37,3 +37,11 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 - Taux de présence d'un élève de démonstration (Aïcha Traoré) : 87 % (données aléatoires de la base) contre 95 % sur la maquette.
 - Dashboards des cycles : un seul gabarit adaptable (classes, bulletins, actions rapides) ; les blocs spécifiques à la crèche (journal) et à la maternelle (carnet) viendront avec la passe 5.
 - « Encaissé en novembre » : pourcentage = encaissé ÷ (encaissé + reste dû échu).
+| 4a | Saisie des notes (grille par classe et matière, validation, verrouillage), circuit des bulletins en 5 étapes, exceptions de composition, aperçu A4 imprimable, onglet Scolarité de la fiche élève | fait |
+
+### Écarts connus avec la maquette (passe 4a)
+
+- Rang « sur 31 » (effectif du jeu de démonstration) au lieu de « sur 26 ».
+- Une exception de composition (SFD § 8.1) est accordée par la direction ou le directeur de cycle, avec motif obligatoire ; elle est tracée dans le journal.
+- Les notes sont verrouillées à l'étape « Validé » ; seule la direction peut encore les corriger.
+- L'impression passe par le navigateur (Imprimer / PDF) sur la zone du bulletin, sans génération de PDF côté serveur.
