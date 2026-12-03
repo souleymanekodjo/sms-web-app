@@ -60,3 +60,12 @@ Travail réalisé en autonomie, un commit + push par passe ou fonctionnalité. L
 
 - Le bouton « Marquer comme lu (démo) » simule l'accusé de lecture de la famille, qui viendrait normalement du portail parent.
 - L'exclusion temporaire est réservée à la fonction Direction (règle posée en autonomie, non précisée par le SFD).
+| 5b | Journal quotidien de la crèche (arrivée, repas, humeur, sieste, change, santé, départ avec personne autorisée, activités, alertes, message aux familles), carnet de développement crèche et maternelle par domaine sans note, onglet Développement de la fiche élève, orientation et examens (candidats DEF et Bac, vœux, avis du conseil) | fait |
+
+### Écarts connus avec la maquette (passe 5b)
+
+- Les enfants d'un groupe sont tous attendus au départ : ceux sans arrivée enregistrée sont « attendus » (l'horloge simulée est à 08:40).
+- Les valeurs du repas suivent le jeu de démonstration (tout, ¾, ½, bouchées, refusé) ; l'humeur « Très bien » correspond à « Joyeux » dans les données.
+- Une éducatrice ne voit que son groupe (titulaire ou affectation), les autres groupes répondent 403.
+- « Générer les carnets PDF » et « Envoyer une photo aux familles » ne sont pas reproduits (pas de fichiers) ; un message texte aux familles est disponible à la place.
+- Un résultat d'examen ne peut être saisi que si le dossier est complet et l'identité vérifiée (règle posée en autonomie).
